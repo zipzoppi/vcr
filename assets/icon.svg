@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171a26"/>
+      <stop offset="55%" stop-color="#222742"/>
+      <stop offset="100%" stop-color="#0f121a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6e80ff"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b6ef5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app badge -->
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)" stroke="url(#accent)" stroke-width="5"/>
+  <rect x="20" y="20" width="216" height="216" rx="44" fill="url(#glow)" opacity="0.28"/>
+
+  <!-- Top REC dot -->
+  <circle cx="196" cy="54" r="9" fill="#ef4457"/>
+  <circle cx="196" cy="54" r="14" fill="none" stroke="#ef4457" stroke-width="2.5" opacity="0.45"/>
+
+  <!-- Audio equalizer bars (top) -->
+  <g stroke="url(#accent)" stroke-width="9" stroke-linecap="round">
+    <line x1="56" y1="80" x2="56" y2="96"/>
+    <line x1="76" y1="62" x2="76" y2="96"/>
+    <line x1="96" y1="48" x2="96" y2="96"/>
+    <line x1="116" y1="68" x2="116" y2="96"/>
+    <line x1="136" y1="54" x2="136" y2="96"/>
+    <line x1="156" y1="74" x2="156" y2="96"/>
+  </g>
+
+  <!-- Bold VCR wordmark -->
+  <text x="128" y="168"
+        text-anchor="middle"
+        font-family="Inter, Ubuntu, 'Segoe UI', Arial, sans-serif"
+        font-size="76"
+        font-weight="900"
+        letter-spacing="5"
+        fill="#f3f5fc">VCR</text>
+
+  <!-- Clean underline waveform bar -->
+  <rect x="52" y="188" width="152" height="8" rx="4" fill="url(#accent)"/>
+</svg>

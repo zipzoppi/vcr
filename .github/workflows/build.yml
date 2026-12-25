@@ -1,0 +1,64 @@
+name: Build & Release VCR
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-windows.txt pyinstaller
+      - name: Build Windows EXE
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name "VCR" --icon "assets\icon.ico" --add-data "assets;assets" main.py
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VCR-Windows-EXE
+          path: dist/VCR.exe
+
+  build-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build C audio engine
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc libpulse-dev
+          gcc -O3 -Wall -Wextra -shared -fPIC engine/audio_engine.c -o engine/audio_engine.so -lm -lpthread -ldl
+      - name: Build Debian package
+        run: |
+          bash packaging/build_deb.sh
+      - name: Upload Linux DEB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VCR-Linux-DEB
+          path: dist/*.deb
+
+  release:
+    needs: [build-windows, build-linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/VCR-Windows-EXE/VCR.exe
+            artifacts/VCR-Linux-DEB/*.deb
