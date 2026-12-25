@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" width="128" height="128" alt="VCR Logo" />
+  <img src="assets/icon.png" width="128" height="128" alt="VCR Logo" />
 </p>
 
 <h1 align="center">VCR</h1>

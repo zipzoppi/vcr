@@ -4,7 +4,7 @@ from typing import Dict, List, Optional, Set
 
 import numpy as np
 from PyQt6.QtCore import Qt, QThread, QTimer, pyqtSignal
-from PyQt6.QtGui import QAction, QColor, QFont, QKeySequence, QShortcut
+from PyQt6.QtGui import QAction, QColor, QFont, QKeySequence, QPixmap, QShortcut
 from PyQt6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -444,6 +444,15 @@ class MainWindow(QMainWindow):
         top_layout.setSpacing(8)
 
         row1 = QHBoxLayout()
+        logo_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "icon.png")
+        if os.path.exists(logo_path):
+            logo_lbl = QLabel()
+            logo_lbl.setPixmap(
+                QPixmap(logo_path).scaled(
+                    30, 30, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
+                )
+            )
+            row1.addWidget(logo_lbl)
         title_lbl = QLabel("VCR")
         title_lbl.setFont(QFont("Inter", 17, QFont.Weight.Black))
         title_lbl.setStyleSheet("color: #f3f5fc; letter-spacing: 2px;")

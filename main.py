@@ -21,9 +21,11 @@ def main():
     app = QApplication(sys.argv)
     app.setApplicationName("VCR")
 
-    icon_path = os.path.join(ROOT_DIR, "assets", "icon.svg")
-    if os.path.exists(icon_path):
-        app.setWindowIcon(QIcon(icon_path))
+    for rel in ("assets/icon.png", "assets/icon.svg"):
+        icon_path = os.path.join(ROOT_DIR, rel)
+        if os.path.exists(icon_path):
+            app.setWindowIcon(QIcon(icon_path))
+            break
 
     if sys.platform == "win32":
         from backend.windows_audio import WindowsAudioEngine, WindowsAudioManager

@@ -6,14 +6,14 @@ APP_DIR="$HOME/.local/share/vcr-app"
 BIN_PATH="$HOME/.local/bin/vcr"
 DESKTOP_PATH="$HOME/.local/share/applications/vcr.desktop"
 OLD_DESKTOP="$HOME/.local/share/applications/ses-degistirici.desktop"
-ICON_PATH="$HOME/.local/share/icons/hicolor/scalable/apps/vcr.svg"
+ICON_PATH="$HOME/.local/share/icons/hicolor/512x512/apps/vcr.png"
 
 mkdir -p "$APP_DIR" "$HOME/.local/bin" "$HOME/.local/share/applications" "$(dirname "$ICON_PATH")"
-rm -f "$OLD_DESKTOP"
+rm -f "$OLD_DESKTOP" "$HOME/.local/share/icons/hicolor/scalable/apps/vcr.svg"
 
 cp -r "$SRC_DIR/main.py" "$SRC_DIR/run.sh" "$SRC_DIR/backend" "$SRC_DIR/ui" "$SRC_DIR/engine" "$SRC_DIR/assets" "$APP_DIR/"
 chmod +x "$APP_DIR/main.py" "$APP_DIR/run.sh"
-cp "$SRC_DIR/assets/icon.svg" "$ICON_PATH"
+cp "$SRC_DIR/assets/icon.png" "$ICON_PATH"
 
 cat > "$BIN_PATH" <<EOF
 #!/usr/bin/env bash

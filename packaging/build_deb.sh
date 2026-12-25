@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="1.0.0"
+VERSION="1.0.1"
 PKG_NAME="vcr"
 STAGE="$ROOT_DIR/dist/${PKG_NAME}_${VERSION}_amd64"
 OUT_DEB="$ROOT_DIR/dist/${PKG_NAME}_${VERSION}_amd64.deb"
@@ -12,7 +12,7 @@ mkdir -p "$STAGE/DEBIAN"
 mkdir -p "$STAGE/opt/vcr"
 mkdir -p "$STAGE/usr/bin"
 mkdir -p "$STAGE/usr/share/applications"
-mkdir -p "$STAGE/usr/share/icons/hicolor/scalable/apps"
+mkdir -p "$STAGE/usr/share/icons/hicolor/512x512/apps"
 
 # Rebuild C engine cleanly
 gcc -O3 -Wall -Wextra -shared -fPIC \
@@ -35,7 +35,7 @@ EOF
 chmod 755 "$STAGE/usr/bin/vcr"
 
 # Icon & desktop entry
-cp "$ROOT_DIR/assets/icon.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/vcr.svg"
+cp "$ROOT_DIR/assets/icon.png" "$STAGE/usr/share/icons/hicolor/512x512/apps/vcr.png"
 cat > "$STAGE/usr/share/applications/vcr.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
